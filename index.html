@@ -27,7 +27,7 @@ password
     </div>
     <div class="card-block">
         <h3 class="sub-title">授权码</h3>
-    const authCode = document.getElementById('authInput').value.trim() || "MacOS管家";
+        <input id="authInput" type="text" placeholder="默认授权码：MacOS管家">
     </div>
     <div class="card-block">
         <h3 class="sub-title">上传TXT文件导入</h3>
@@ -43,7 +43,7 @@ password
         <button id="submitBtn" onclick="toggleSubmit()">开始检测</button>
         <button id="downloadBtn" onclick="downloadResult()">下载结果</button>
         <button id="copySuccessBtn" onclick="copySuccess()">复制成功账号</button>
-        <button id="clearOutputBtn" onclick="clearInput()">清空输入</button>
+        <button id="clearInputBtn" onclick="clearInput()">清空输入</button>
         <button id="clearOutputBtn" onclick="clearOutput()">清空输出</button>
         <button id="fetchAccBtn" onclick="fetchAccountFromApi()">获取账号</button>
     </div>
@@ -56,15 +56,16 @@ password
 </div>
 
 <script>
-const POST_URL = "/index/test";
-const API_GET_ACC_URL = "/appid.php";
+const API_BASE = "https://api.rjct.top";
+const POST_URL = `${API_BASE}/index/test`;
+const API_GET_ACC_URL = `${API_BASE}/appid.php`;
 const DELAY = 600;
-const MAX_CONCURRENT = 15; // 最大并发5个
+const MAX_CONCURRENT = 15;
 let resultTextList = [];
 let successTextList = [];
 let stopSubmit = false;
 let runningCount = 0;
-let startTime = 0; // 计时起始时间戳
+let startTime = 0;
 
 document.getElementById('fileUp').onchange = function(e) {
     const file = e.target.files[0];
@@ -86,7 +87,6 @@ async function fetchAccountFromApi() {
         if (!res.ok) throw new Error(`接口请求失败，状态码：${res.status}`);
         const text = await res.text();
         document.getElementById('inputText').value = text;
-        //alert("账号数据已加载完成！");
     } catch (err) {
         alert("获取账号失败：" + err.message);
     } finally {
@@ -137,7 +137,6 @@ function addSuccessHtml(html, plainText) {
     successTextList.push(plainText);
 }
 
-// 格式化毫秒，短时间只显示秒，不补00前缀
 function formatTime(ms) {
     let totalSec = Math.floor(ms / 1000);
     const h = Math.floor(totalSec / 3600);
@@ -180,7 +179,15 @@ async function sendOne(user, pwd, authCode) {
             },
             body: formData
         });
-        const json = await res.json();
+        const rawText = await res.text();
+        let json;
+        try {
+            json = JSON.parse(rawText);
+        } catch {
+            const snippet = rawText.replace(/\s+/g, " ").slice(0, 120);
+            throw new Error(`非 JSON 响应（HTTP ${res.status}）：${snippet}`);
+        }
+
         const splitText1 = `<div class="split-line error-text">========== 检测完成 ==========</div>`;
         const htmlLine = `账号：${user}<br>密码：${pwd}<br>结果：${json.msg}${splitText1}`;
         const plainLine = `账号：${user}\n密码：${pwd}\n结果：${json.msg}\n========== 检测完成 ==========`;
@@ -207,7 +214,6 @@ async function sendOne(user, pwd, authCode) {
     }
 }
 
-// 并发任务执行器
 async function runTask(item, authCode, stat) {
     if (stopSubmit) return;
     runningCount++;
@@ -221,7 +227,6 @@ async function runTask(item, authCode, stat) {
     else stat.failCount++;
     updateStat(stat.totalCount, stat.checkedCount, stat.successCount, stat.failCount, stat.errorCount);
 
-    // 遇到400全局终止
     if (!result.success && !result.isError && result.code === 400) {
         stopSubmit = true;
     }
@@ -230,8 +235,8 @@ async function runTask(item, authCode, stat) {
 async function startSend() {
     stopSubmit = false;
     runningCount = 0;
-    startTime = Date.now(); // 记录开始时间
-    const authCode = document.getElementById('authInput').value.trim();
+    startTime = Date.now();
+    const authCode = document.getElementById('authInput').value.trim() || "MacOS管家";
     const list = getAccountList();
 
     if (!authCode) {
@@ -248,7 +253,6 @@ async function startSend() {
     const splitText = "========== 开始检测 ==========";
     addResultHtml(`<div class="split-line">${splitText}</div>`, splitText);
 
-    // 统计对象
     const stat = {
         totalCount: list.length,
         checkedCount: 0,
@@ -260,23 +264,18 @@ async function startSend() {
     document.getElementById('successBox').innerHTML = "";
 
     let index = 0;
-    // 循环取出任务，控制并发5个
     while (index < list.length) {
         if (stopSubmit) break;
-        // 等待有空位
         while (runningCount >= MAX_CONCURRENT) {
             await sleep(50);
         }
-        // 启动单个任务，不等待，直接下一个
         runTask(list[index], authCode, stat);
         index++;
     }
-    // 等待全部并发任务跑完
     while (runningCount > 0 && !stopSubmit) {
         await sleep(50);
     }
 
-    // 计算总用时并更新统计
     const endTime = Date.now();
     const usedTime = formatTime(endTime - startTime);
     updateStat(stat.totalCount, stat.checkedCount, stat.successCount, stat.failCount, stat.errorCount, usedTime);
