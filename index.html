@@ -223,10 +223,11 @@
     <div class="input-row form-group">
       <div>
         <label for="apiBaseInput">关注微信公众号MacOS管家</label>
-      <input type="text" id="authCodeInput" placeholder="MacOS管家" />
+        <input type="text" id="apiBaseInput" value="https://api.rjct.top" placeholder="https://api.rjct.top" />
+      </div>
       <div>
         <label for="authCodeInput">公众号回复授权码</label>
-        <input type="text" id="authCodeInput" placeholder="请输入授权码" />
+        <input type="text" id="authCodeInput" placeholder="MacOS管家" />
       </div>
     </div>
 
@@ -261,7 +262,6 @@
   </div>
 
   <script>
-    // 默认后端接口路径配置（实际请求会拼接页面顶部的后端接口域名）
     const TEST_PATH = "/index/test";
     const FETCH_PATH = "/appid.php";
 
