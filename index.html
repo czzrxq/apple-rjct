@@ -1,504 +1,361 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apple 账号批量检测</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background-color: #f3f5f8;
-      color: #1f2937;
-      line-height: 1.6;
-      padding: 24px 16px;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-      padding: 28px 24px;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .header h1 {
-      font-size: 20px;
-      font-weight: 700;
-      color: #111827;
-    }
-
-    .status-badge {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: #ecfdf5;
-      color: #059669;
-      font-weight: 600;
-      border: 1px solid #a7f3d0;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 6px;
-    }
-
-    .input-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 600px) {
-      .input-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    input[type="text"],
-    textarea {
-      width: 100%;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      color: #111827;
-      background: #f9fafb;
-      transition: border-color 0.2s, background-color 0.2s;
-    }
-
-    input[type="text"]:focus,
-    textarea:focus {
-      outline: none;
-      border-color: #2563eb;
-      background: #ffffff;
-    }
-
-    textarea {
-      min-height: 130px;
-      resize: vertical;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    .btn-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .btn-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
-    }
-
-    button:hover:not(:disabled) {
-      opacity: 0.92;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background-color: #3b82f6;
-      color: #ffffff;
-    }
-
-    .btn-success {
-      background-color: #16a34a;
-      color: #ffffff;
-    }
-
-    .btn-teal {
-      background-color: #0d9488;
-      color: #ffffff;
-    }
-
-    .btn-gray {
-      background-color: #f3f4f6;
-      color: #374151;
-      border: 1px solid #e5e7eb;
-    }
-
-    .btn-danger-light {
-      background-color: #fef2f2;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-    }
-
-    .btn-purple {
-      width: 100%;
-      background-color: #6d28d9;
-      color: #ffffff;
-      padding: 12px;
-      margin-bottom: 22px;
-    }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: #4b5563;
-      margin-bottom: 8px;
-      margin-top: 18px;
-    }
-
-    .panel-box {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 13.5px;
-      color: #334155;
-      min-height: 60px;
-      max-height: 280px;
-      overflow-y: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-
-    .log-success {
-      color: #16a34a;
-    }
-
-    .log-fail {
-      color: #dc2626;
-    }
-
-    .log-error {
-      color: #d97706;
-    }
-
-    .log-divider {
-      color: #94a3b8;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="light dark">
+<link rel="shortcut icon" type="image/x-icon" href="//cdn.cydiaa.com/wxhbts/favicon.ico" />
+<link rel="apple-touch-icon" href="//cdn.cydiaa.com/wxhbts/apple-touch-icon.png">
+<title>Apple 账号批量检测</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;transition:background-color .3s,color .3s,border-color .3s}:root{--bg-body:#f5f7fa;--bg-card:#ffffff;--bg-input:#ffffff;--bg-result:#f7f8fa;--text-main:#1d2129;--text-sub:#4e5969;--text-tip:#86909c;--border-normal:#dcdfe6;--border-light:#e5e6eb;--split-color:#86909c;--btn-clear-bg-light:#f2f3f5;--btn-clear-bg-dark:#33333b;--upload-border-light:#b4c0d3;--upload-border-dark:#444450;--upload-bg-light:#f7f8fa;--upload-bg-dark:#2c2c34}@media (prefers-color-scheme:dark){:root{--bg-body:#17171a;--bg-card:#232329;--bg-input:#2c2c34;--bg-result:#2c2c34;--text-main:#f2f3f5;--text-sub:#c9cdd4;--text-tip:#86909c;--border-normal:#3a3a44;--border-light:#33333b;--split-color:#86909c}}body{background-color:var(--bg-body);padding:40px 20px}.container{max-width:760px;margin:0 auto;background:var(--bg-card);border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.08);padding:32px}.title{font-size:24px;color:var(--text-main);text-align:center;margin-bottom:28px;font-weight:600}.card-block{margin-bottom:13px}.sub-title{font-size:16px;color:var(--text-sub);margin-bottom:12px;font-weight:500}textarea,#authInput{width:100%;border:1px solid var(--border-normal);border-radius:10px;padding:14px;font-size:14px;resize:none;background:var(--bg-input);color:var(--text-main)}textarea{height:170px}#authInput{height:48px}textarea:focus,#authInput:focus{outline:0;border-color:#4080ff}.file-wrap{width:100%;position:relative}.file-input{opacity:0;position:absolute;width:100%;height:100%;cursor:pointer;z-index:2}.file-box{width:100%;padding:16px;border:2px dashed var(--upload-border-light);border-radius:10px;text-align:center;background:var(--upload-bg-light);color:var(--text-sub);cursor:pointer;transition:all .2s}@media (prefers-color-scheme:dark){.file-box{border-color:var(--upload-border-dark);background:var(--upload-bg-dark)}}.file-box:hover{border-color:#4080ff}.file-box .icon{font-size:22px;margin-bottom:6px}.btn-group{display:flex;flex-wrap:wrap;margin-top:10px;align-items:stretch}button{flex:1;padding:13px 0;border-radius:10px;border:0;font-size:15px;font-weight:500;cursor:pointer;transition:all .2s;-webkit-appearance:none;appearance:none;margin:5px;box-sizing:border-box;align-self:stretch;vertical-align:middle}#submitBtn{background-color:#4080ff;color:#fff}#submitBtn:hover{background-color:#2969e0}#clearInputBtn{color:var(--text-sub)}@media (prefers-color-scheme:light){#clearInputBtn{background-color:var(--btn-clear-bg-light)}}@media (prefers-color-scheme:dark){#clearInputBtn{background-color:var(--btn-clear-bg-dark)}}#clearInputBtn:hover{opacity:.85}#clearOutputBtn{color:#f53f3f}@media (prefers-color-scheme:light){#clearOutputBtn{background-color:#ffe8e8}}@media (prefers-color-scheme:dark){#clearOutputBtn{background-color:#462828}}#clearOutputBtn:hover{opacity:.85}#downloadBtn{background-color:#00b42a;color:#fff}#downloadBtn:hover{background-color:#009924}#copySuccessBtn{background-color:#00a68f;color:#fff}#copySuccessBtn:hover{background-color:#008c79}.tip{margin-top:8px;font-size:13px;color:var(--text-tip);line-height:1.4}.result-box{margin-top:16px;padding:18px;background:var(--bg-result);border:1px solid var(--border-light);border-radius:10px;min-height:120px;max-height:290px;overflow-y:auto;white-space:pre-wrap;font-family:Consolas,monospace;font-size:13px;line-height:1.6}.success-text{color:#00b42a}.error-text{color:#ff7d7d}.split-line{color:var(--split-color)}@media (max-width:600px){body{padding:20px 12px}.container{padding:20px 16px}.title{font-size:20px;margin-bottom:20px}.card-block{margin-bottom:20px}textarea{height:140px;padding:12px}#authInput{padding:12px}.btn-group{flex-wrap:wrap;align-items:stretch}button{min-width:45%;padding:12px 0;font-size:14px;margin:5px;align-self:stretch;box-sizing:border-box}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>Apple 账号批量检测</h1>
-      <span class="status-badge">接口直连模式</span>
+<div class="container">
+    <h1 class="title">Apple 账号批量检测</h1>
+    <div class="card-block">
+        <h3 class="sub-title">输入账号密码</h3>
+<textarea id="inputText" wrap="soft" rows="8" placeholder="格式1（同行空格）
+email password
+
+格式2（分行，账号一行密码一行）
+email
+password
+
+不支持混合输入"></textarea>
     </div>
-
-    <div class="input-row form-group">
-      <div>
-        <label for="apiBaseInput">关注微信公众号MacOS管家</label>
-        <input type="text" id="apiBaseInput" placeholder="购买联系公众号客服" />
-      </div>
-      <div>
-        <label for="authCodeInput">必填公众号回复授权码</label>
-        <input type="text" id="authCodeInput" placeholder="MacOS管家" />
-      </div>
+    <div class="card-block">
+        <h3 class="sub-title">授权码</h3>
+        <input id="authInput" type="text" placeholder="默认授权码：MacOS管家">
     </div>
-
-    <div class="form-group">
-      <label for="accountsInput">账号列表（每行一个，格式：账号----密码 或 账号 密码）</label>
-      <textarea id="accountsInput" placeholder="example@icloud.com----Password123"></textarea>
+    <div class="card-block">
+        <h3 class="sub-title">上传TXT文件导入</h3>
+        <div class="file-wrap">
+            <input class="file-input" type="file" id="fileUp" accept=".txt">
+            <div class="file-box">
+                <div>点击选择本地 txt 文件</div>
+            </div>
+        </div>
+        <div class="tip">选择本地txt文件，内容自动填充到上方输入框</div>
     </div>
-
-    <div class="btn-grid">
-      <button id="startBtn" class="btn-primary">开始检测</button>
-      <button id="downloadBtn" class="btn-success">下载结果</button>
-      <button id="copySuccessBtn" class="btn-teal">复制成功账号</button>
-      <button id="clearInputBtn" class="btn-gray">清空输入</button>
-      <button id="clearOutputBtn" class="btn-danger-light">清空输出</button>
+    <div class="btn-group">
+        <button id="submitBtn" onclick="toggleSubmit()">开始检测</button>
+        <button id="downloadBtn" onclick="downloadResult()">下载结果</button>
+        <button id="copySuccessBtn" onclick="copySuccess()">复制成功账号</button>
+        <button id="clearOutputBtn" onclick="clearInput()">清空输入</button>
+        <button id="clearOutputBtn" onclick="clearOutput()">清空输出</button>
+        <button id="fetchAccBtn" onclick="fetchAccountFromApi()">获取账号</button>
     </div>
+    <div class="sub-title" style="margin-top:16px">检测统计：</div>
+    <div class="result-box" id="statBox"></div>
+    <div class="sub-title" style="margin-top:30px">检测记录：</div>
+    <div class="result-box" id="resultBox"></div>
+    <div class="sub-title" style="margin-top:16px">检测成功：</div>
+    <div class="result-box" id="successBox"></div>
+</div>
 
-    <button id="fetchAccountBtn" class="btn-purple">获取账号</button>
+<script>
+const POST_URL = "/index/test";
+const API_GET_ACC_URL = "/appid.php";
+const DELAY = 600;
+const MAX_CONCURRENT = 15; // 最大并发5个
+let resultTextList = [];
+let successTextList = [];
+let stopSubmit = false;
+let runningCount = 0;
+let startTime = 0; // 计时起始时间戳
 
-    <div class="section-title">检测统计：</div>
-    <div id="statsBox" class="panel-box">总共检测账号：0 个
-已检测数量：0 个
-成功数量：0 个
-失败数量：0 个
-请求错误：0 个
-检测用时：0秒</div>
-
-    <div class="section-title">检测记录：</div>
-    <div id="logBox" class="panel-box">等待开始检测...</div>
-
-    <div class="section-title">检测成功：</div>
-    <div id="successBox" class="panel-box"></div>
-  </div>
-
-  <script>
-    const TEST_PATH = "/index/test";
-    const FETCH_PATH = "/appid.php";
-    const DEFAULT_API_BASE = "https://api.rjct.top";
-
-    const apiBaseInput = document.getElementById("apiBaseInput");
-    const authCodeInput = document.getElementById("authCodeInput");
-    const accountsInput = document.getElementById("accountsInput");
-    const startBtn = document.getElementById("startBtn");
-    const downloadBtn = document.getElementById("downloadBtn");
-    const copySuccessBtn = document.getElementById("copySuccessBtn");
-    const clearInputBtn = document.getElementById("clearInputBtn");
-    const clearOutputBtn = document.getElementById("clearOutputBtn");
-    const fetchAccountBtn = document.getElementById("fetchAccountBtn");
-
-    const statsBox = document.getElementById("statsBox");
-    const logBox = document.getElementById("logBox");
-    const successBox = document.getElementById("successBox");
-
-    let isRunning = false;
-    let successList = [];
-
-    function getApiUrl(path) {
-      const rawBase = apiBaseInput.value.trim().replace(/\/+$/, "");
-      const base = /^https?:\/\//i.test(rawBase) ? rawBase : DEFAULT_API_BASE;
-      return `${base}${path}`;
+document.getElementById('fileUp').onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = res => {
+        document.getElementById('inputText').value = res.target.result;
     }
+    reader.readAsText(file);
+}
 
-    function updateStats({ total, checked, success, fail, error, seconds }) {
-      statsBox.textContent =
-        `总共检测账号：${total} 个\n` +
-        `已检测数量：${checked} 个\n` +
-        `成功数量：${success} 个\n` +
-        `失败数量：${fail} 个\n` +
-        `请求错误：${error} 个\n` +
-        `检测用时：${seconds}秒`;
+async function fetchAccountFromApi() {
+    const btn = document.getElementById('fetchAccBtn');
+    const oldText = btn.innerText;
+    btn.innerText = "加载中...";
+    btn.disabled = true;
+    try {
+        const res = await fetch(API_GET_ACC_URL);
+        if (!res.ok) throw new Error(`接口请求失败，状态码：${res.status}`);
+        const text = await res.text();
+        document.getElementById('inputText').value = text;
+        //alert("账号数据已加载完成！");
+    } catch (err) {
+        alert("获取账号失败：" + err.message);
+    } finally {
+        btn.innerText = oldText;
+        btn.disabled = false;
     }
+}
 
-    function appendLog(htmlContent) {
-      const div = document.createElement("div");
-      div.innerHTML = htmlContent;
-      logBox.appendChild(div);
-      logBox.scrollTop = logBox.scrollHeight;
-    }
-
-    function appendSuccessRecord(account, password, msg) {
-      successList.push(`${account}----${password}`);
-      const div = document.createElement("div");
-      div.className = "log-success";
-      div.innerHTML =
-        `账号：${escapeHtml(account)}\n` +
-        `密码：${escapeHtml(password)}\n` +
-        `结果：${escapeHtml(msg)}\n` +
-        `<span class="log-divider">----------------------------------------</span>`;
-      successBox.appendChild(div);
-      successBox.scrollTop = successBox.scrollHeight;
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function parseAccounts(rawText) {
-      const lines = rawText
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter(Boolean);
-
-      const parsed = [];
-      for (const line of lines) {
-        if (line.includes("----")) {
-          const idx = line.indexOf("----");
-          const account = line.slice(0, idx).trim();
-          const password = line.slice(idx + 4).trim();
-          if (account && password) parsed.push({ account, password });
+function getAccountList() {
+    const text = document.getElementById('inputText').value;
+    const rawLines = text.split('\n')
+        .map(s => s.trim())
+        .filter(s => s !== "");
+    const list = [];
+    let i = 0;
+    while (i < rawLines.length) {
+        const line = rawLines[i];
+        if (/\s+/.test(line)) {
+            const parts = line.split(/\s+/);
+            list.push({
+                username: parts[0],
+                password: parts[1]
+            });
+            i++;
         } else {
-          const parts = line.split(/[\s|:]+/);
-          if (parts.length >= 2) {
-            parsed.push({ account: parts[0].trim(), password: parts.slice(1).join("").trim() });
-          }
+            if (i + 1 >= rawLines.length) break;
+            list.push({
+                username: rawLines[i],
+                password: rawLines[i+1]
+            });
+            i += 2;
         }
-      }
-      return parsed;
     }
+    return list;
+}
 
-    async function checkSingleAccount(account, password, authCode) {
-      const url = getApiUrl(TEST_PATH);
-      const formData = new URLSearchParams();
-      formData.append("account", account);
-      formData.append("password", password);
-      formData.append("code", authCode);
+function addResultHtml(html, plainText) {
+    const box = document.getElementById('resultBox');
+    box.innerHTML += html;
+    box.scrollTop = box.scrollHeight;
+    resultTextList.push(plainText);
+}
 
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-        },
-        body: formData.toString(),
-      });
+function addSuccessHtml(html, plainText) {
+    const box = document.getElementById('successBox');
+    box.innerHTML += html;
+    box.scrollTop = box.scrollHeight;
+    successTextList.push(plainText);
+}
 
-      if (!response.ok) {
-        throw new Error(`HTTP 状态码 ${response.status}`);
-      }
+// 格式化毫秒，短时间只显示秒，不补00前缀
+function formatTime(ms) {
+    let totalSec = Math.floor(ms / 1000);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
 
-      return await response.json();
+    if (h > 0) {
+        return `${h}小时${m}分${s}秒`;
+    } else if (m > 0) {
+        return `${m}分${s}秒`;
+    } else {
+        return `${s}秒`;
     }
+}
 
-    startBtn.addEventListener("click", async () => {
-      if (isRunning) return;
+function updateStat(total, checked, success, fail, error, costTime = '') {
+    let html = `总共检测账号：${total} 个<br>` +
+        `已检测数量：${checked} 个<br>` +
+        `成功数量：${success} 个<br>` +
+        `失败数量：${fail} 个<br>` +
+        `请求错误：${error} 个`;
+    if (costTime) {
+        html += `<br>检测用时：${costTime}`;
+    }
+    const statBox = document.getElementById('statBox');
+    statBox.innerHTML = html;
+}
 
-      const items = parseAccounts(accountsInput.value);
-      if (items.length === 0) {
-        alert("请先输入有效格式的账号和密码（例如：账号----密码）");
-        return;
-      }
+async function sendOne(user, pwd, authCode) {
+    const formData = new URLSearchParams();
+    formData.append("username", user);
+    formData.append("password", pwd);
+    formData.append("authcode", authCode);
 
-      isRunning = true;
-      startBtn.disabled = true;
-      fetchAccountBtn.disabled = true;
-      successList = [];
-      logBox.innerHTML = "";
-      successBox.innerHTML = "";
+    try {
+        const res = await fetch(POST_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: formData
+        });
+        const json = await res.json();
+        const splitText1 = `<div class="split-line error-text">========== 检测完成 ==========</div>`;
+        const htmlLine = `账号：${user}<br>密码：${pwd}<br>结果：${json.msg}${splitText1}`;
+        const plainLine = `账号：${user}\n密码：${pwd}\n结果：${json.msg}\n========== 检测完成 ==========`;
 
-      const total = items.length;
-      let checked = 0;
-      let success = 0;
-      let fail = 0;
-      let error = 0;
-      const startTime = Date.now();
-
-      updateStats({ total, checked, success, fail, error, seconds: 0 });
-      appendLog(`<span class="log-divider">=========== 开始检测 ===========</span>`);
-
-      const authCode = authCodeInput.value.trim();
-
-      for (const item of items) {
-        try {
-          const res = await checkSingleAccount(item.account, item.password, authCode);
-          checked++;
-
-          if (res && Number(res.code) === 200) {
-            success++;
-            const msg = res.msg || "检测通过";
-            appendLog(
-              `<span class="log-success">账号：${escapeHtml(item.account)}\n密码：${escapeHtml(item.password)}\n结果：${escapeHtml(msg)}</span>\n<span class="log-divider">----------------------------------------</span>`
-            );
-            appendSuccessRecord(item.account, item.password, msg);
-          } else {
-            fail++;
-            const msg = (res && res.msg) ? res.msg : "账号或密码验证失败";
-            appendLog(
-              `<span class="log-fail">账号：${escapeHtml(item.account)}\n密码：${escapeHtml(item.password)}\n结果：${escapeHtml(msg)}</span>\n<span class="log-divider">----------------------------------------</span>`
-            );
-          }
-        } catch (err) {
-          checked++;
-          error++;
-          appendLog(
-            `<span class="log-error">账号：${escapeHtml(item.account)}\n密码：${escapeHtml(item.password)}\n结果：请求错误（${escapeHtml(err.message)}）</span>\n<span class="log-divider">----------------------------------------</span>`
-          );
+        if (json.code === 400) {
+            stopSubmit = true;
+            addResultHtml(`<div class="error-text">${htmlLine}</div>`, plainLine);
+            return { success: false, isError: false, code: 400 };
         }
-
-        const elapsed = Math.max(1, Math.round((Date.now() - startTime) / 1000));
-        updateStats({ total, checked, success, fail, error, seconds: elapsed });
-      }
-
-      appendLog(`<span class="log-divider">=========== 检测完成 ===========</span>`);
-      isRunning = false;
-      startBtn.disabled = false;
-      fetchAccountBtn.disabled = false;
-    });
-
-    fetchAccountBtn.addEventListener("click", async () => {
-      if (isRunning) return;
-      fetchAccountBtn.disabled = true;
-      fetchAccountBtn.textContent = "正在获取账号...";
-
-      try {
-        const response = await fetch(getApiUrl(FETCH_PATH), { method: "GET" });
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-        const text = (await response.text()).trim();
-        if (text) {
-          const current = accountsInput.value.trim();
-          accountsInput.value = current ? `${current}\n${text}` : text;
+        if (json.code === 200) {
+            addResultHtml(`<div class="success-text">${htmlLine}</div>`, plainLine);
+            addSuccessHtml(`<div class="success-text">${htmlLine}</div>`, plainLine);
+        } else if (json.code === 404) {
+            addResultHtml(`<div class="error-text">${htmlLine}</div>`, plainLine);
+            return { success: false, isError: true, code: 404 };
         } else {
-          alert("接口返回内容为空");
+            addResultHtml(`<div class="error-text">${htmlLine}</div>`, plainLine);
         }
-      } catch (err) {
-        alert(`获取账号失败：${err.message}\n请确认后端接口已部署并允许跨域访问（CORS）。`);
-      } finally {
-        fetchAccountBtn.disabled = false;
-        fetchAccountBtn.textContent = "获取账号";
-      }
-    });
+        return { success: json.code === 200, isError: false, code: json.code };
+    } catch (err) {
+        const textLine = `【${user}】请求失败：${err.message}`;
+        addResultHtml(`<div class="error-text">${textLine}</div>`, textLine);
+        return { success: false, isError: true, code: null };
+    }
+}
 
-    copySuccessBtn.addEventListener("click", async () => {
-      if (successList.length === 0) {
-        alert("暂无检测成功的账号可复制");
+// 并发任务执行器
+async function runTask(item, authCode, stat) {
+    if (stopSubmit) return;
+    runningCount++;
+    const result = await sendOne(item.username, item.password, authCode);
+    await sleep(DELAY);
+    runningCount--;
+
+    stat.checkedCount++;
+    if (result.isError) stat.errorCount++;
+    else if (result.success) stat.successCount++;
+    else stat.failCount++;
+    updateStat(stat.totalCount, stat.checkedCount, stat.successCount, stat.failCount, stat.errorCount);
+
+    // 遇到400全局终止
+    if (!result.success && !result.isError && result.code === 400) {
+        stopSubmit = true;
+    }
+}
+
+async function startSend() {
+    stopSubmit = false;
+    runningCount = 0;
+    startTime = Date.now(); // 记录开始时间
+    const authCode = document.getElementById('authInput').value.trim();
+    const list = getAccountList();
+
+    if (!authCode) {
+        alert("请填写授权码");
         return;
-      }
-      try {
-        await navigator.clipboard.writeText(successList.join("\n"));
-        alert(`已复制 ${successList.length} 条成功账号`);
-      } catch {
-        alert("复制失败，请手动在“检测成功”框中选中复制");
-      }
-    });
-
-    downloadBtn.addEventListener("click", () => {
-      if (successList.length === 0) {
-        alert("暂无检测成功的账号可下载");
+    }
+    if (list.length === 0) {
+        alert("无有效账号数据，请检查文本格式");
         return;
-      }
-      const blob = new Blob([successList.join("\n")], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `apple-success-${Date.now()}.txt`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+    }
 
-    clearInputBtn.addEventListener("click", () => {
-      accountsInput.value = "";
-    });
+    const btn = document.getElementById("submitBtn");
+    btn.innerText = "终止检测";
+    const splitText = "========== 开始检测 ==========";
+    addResultHtml(`<div class="split-line">${splitText}</div>`, splitText);
 
-    clearOutputBtn.addEventListener("click", () => {
-      successList = [];
-      logBox.textContent = "等待开始检测...";
-      successBox.textContent = "";
-      updateStats({ total: 0, checked: 0, success: 0, fail: 0, error: 0, seconds: 0 });
-    });
-  </script>
+    // 统计对象
+    const stat = {
+        totalCount: list.length,
+        checkedCount: 0,
+        successCount: 0,
+        failCount: 0,
+        errorCount: 0
+    };
+    successTextList = [];
+    document.getElementById('successBox').innerHTML = "";
+
+    let index = 0;
+    // 循环取出任务，控制并发5个
+    while (index < list.length) {
+        if (stopSubmit) break;
+        // 等待有空位
+        while (runningCount >= MAX_CONCURRENT) {
+            await sleep(50);
+        }
+        // 启动单个任务，不等待，直接下一个
+        runTask(list[index], authCode, stat);
+        index++;
+    }
+    // 等待全部并发任务跑完
+    while (runningCount > 0 && !stopSubmit) {
+        await sleep(50);
+    }
+
+    // 计算总用时并更新统计
+    const endTime = Date.now();
+    const usedTime = formatTime(endTime - startTime);
+    updateStat(stat.totalCount, stat.checkedCount, stat.successCount, stat.failCount, stat.errorCount, usedTime);
+
+    if (!stopSubmit) {
+        const endText = "========== 检测完成 ==========";
+        addResultHtml(`<div class="split-line">${endText}</div>`, endText);
+    } else {
+        addResultHtml(`<div class="split-line error-text">========== 检测终止 ==========</div>`, "任务强制终止");
+    }
+
+    btn.innerText = "开始检测";
+}
+
+function toggleSubmit() {
+    const btn = document.getElementById("submitBtn");
+    if (btn.innerText === "终止检测") {
+        stopSubmit = true;
+    } else {
+        startSend();
+    }
+}
+
+function sleep(ms) {
+    return new Promise(r => setTimeout(r, ms));
+}
+
+function clearInput() {
+    document.getElementById('inputText').value = "";
+    document.getElementById('fileUp').value = "";
+}
+
+function clearOutput() {
+    document.getElementById('resultBox').innerHTML = "";
+    resultTextList = [];
+    document.getElementById('statBox').innerHTML = "";
+    document.getElementById('successBox').innerHTML = "";
+    successTextList = [];
+}
+
+function downloadResult() {
+    if (resultTextList.length === 0) {
+        alert("暂无返回记录，无法下载");
+        return;
+    }
+    let content = resultTextList.join("\r\n");
+    content = content.replace(/<br>/gi, "\r\n");
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    const time = new Date().toLocaleString().replace(/[\/: ]/g, "-");
+    a.download = `检测结果_${time}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+async function copySuccess() {
+    if (successTextList.length === 0) {
+        alert("暂无成功账号，无法复制");
+        return;
+    }
+    let text = successTextList.join("\r\n");
+    text = text.replace(/<br>/gi, "\r\n");
+    try {
+        await navigator.clipboard.writeText(text);
+        alert("成功账号已复制到剪贴板！");
+    } catch (err) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        alert("成功账号已复制到剪贴板！");
+    }
+}
+</script>
 </body>
 </html>
