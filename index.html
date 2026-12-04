@@ -223,7 +223,7 @@
     <div class="input-row form-group">
       <div>
         <label for="apiBaseInput">关注微信公众号MacOS管家</label>
-       <input type="text" id="apiBaseInput" placeholder="购买联系公众号客服" />
+        <input type="text" id="apiBaseInput" placeholder="购买联系公众号客服" />
       </div>
       <div>
         <label for="authCodeInput">必填公众号回复授权码</label>
@@ -264,6 +264,7 @@
   <script>
     const TEST_PATH = "/index/test";
     const FETCH_PATH = "/appid.php";
+    const DEFAULT_API_BASE = "https://api.rjct.top";
 
     const apiBaseInput = document.getElementById("apiBaseInput");
     const authCodeInput = document.getElementById("authCodeInput");
@@ -283,8 +284,9 @@
     let successList = [];
 
     function getApiUrl(path) {
-      const base = apiBaseInput.value.trim().replace(/\/+$/, "");
-      return base ? `${base}${path}` : path;
+      const rawBase = apiBaseInput.value.trim().replace(/\/+$/, "");
+      const base = /^https?:\/\//i.test(rawBase) ? rawBase : DEFAULT_API_BASE;
+      return `${base}${path}`;
     }
 
     function updateStats({ total, checked, success, fail, error, seconds }) {
